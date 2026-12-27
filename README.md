@@ -26,8 +26,9 @@ trabalha pela tela, ele não precisa de integração com cada programa.
 Você precisa de:
 
 - **Windows 11** (deve funcionar no 10, mas não foi testado);
-- **[Python 3.14](https://www.python.org/downloads/release/python-31411/)** (serve da 3.11 à 3.14; na 3.15, a parte de voz
-  ainda não instala);
+- **Python 3.14**: [baixe o instalador](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe) e abra-o.
+  **A 3.15 não serve:** a parte de voz ainda não instala nela. Se você já tem a 3.15, instale a 3.14 também; as duas
+  funcionam lado a lado;
 - **[Claude Code](https://code.claude.com/docs/en/setup)** instalado e com login feito (abra o `claude` e use
   `/login`). O plano grátis do Claude não inclui o Claude Code: é preciso um plano pago ou uma conta do Claude Console.
 
@@ -39,9 +40,12 @@ Depois:
 3. Rode:
 
 ```powershell
-py -m pip install ".[voice]"
-py -m planador addpath
+py -3.14 -m pip install ".[voice]"
+py -3.14 -m planador addpath
 ```
+
+   O `-3.14` garante a versão certa quando há mais de um Python no PC. Se você já tem a 3.11, a 3.12 ou a 3.13, pode usar o
+   número dela no lugar.
 
 4. Feche e abra o PowerShell e confira se está tudo certo:
 
@@ -51,7 +55,7 @@ planador doctor
 
 O `doctor` confere a tela e se o Claude Code está instalado, mas não testa o login nem a voz.
 
-Não quer usar voz? Troque a primeira linha por `py -m pip install .`.
+Não quer usar voz? Troque a primeira linha por `py -3.14 -m pip install .`.
 
 ## Usar
 
@@ -126,8 +130,9 @@ Prefere pagar por uso, com uma API key? Existe uma opção, desligada por padrã
 
 | Problema | Solução |
 |---|---|
-| O PowerShell não conhece `planador` | rode `py -m planador addpath` e abra um terminal novo, ou use `py -m planador` no lugar |
-| A instalação com voz falhou | rode `py --version`. Se for 3.15, instale o Python 3.14 e use `py -3.14` no lugar de `py`, ou instale sem voz: `py -m pip install .` |
+| O PowerShell não conhece `planador` | rode `py -3.14 -m planador addpath` e abra um terminal novo, ou use `py -3.14 -m planador` no lugar |
+| A instalação falhou e o erro cita `onnxruntime` | o Python usado foi o 3.15. Instale o 3.14 pelo link acima e use os comandos com `py -3.14` |
+| O `py -3.14` diz que não achou essa versão | rode `py install 3.14`; se não funcionar, use o instalador do link acima e abra um terminal novo |
 | O `doctor` não acha o Claude Code | abra um terminal novo e rode `claude --version`; se não funcionar, reinstale o Claude Code |
 | O Claude Code não está logado | abra o `claude` e use `/login` |
 | Ele não age numa janela | programas abertos como administrador bloqueiam o controle; abra-os normalmente |

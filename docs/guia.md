@@ -2,6 +2,8 @@
 
 Os detalhes de cada recurso. Para instalar e começar, veja o [README](../README.md).
 
+Os comandos usam o Python 3.14 (`py -3.14`). Se você instalou o Planador com outra versão, troque o número.
+
 - [Testar no seu PC](#testar-no-seu-pc)
 - [A sessão interativa](#a-sessão-interativa)
 - [Conversar durante a tarefa](#conversar-durante-a-tarefa)
@@ -63,7 +65,7 @@ Comandos da sessão: `/live`, `/dry`, `/confirm risky|always|never`, `/model son
 `/voz on|off`, `/mouse on|off`, `/teclado on|off`, `/memoria on|off`, `/novo`, `/delay 3`, `/parar`, `/continuar`,
 `/status`, `/help`, `/sair`.
 
-Se o PowerShell disser que não conhece `planador`, rode uma vez `py -m planador addpath`, feche e
+Se o PowerShell disser que não conhece `planador`, rode uma vez `py -3.14 -m planador addpath`, feche e
 abra o terminal. Ele acrescenta a pasta `Scripts` do Python ao PATH do seu usuário e não muda mais nada.
 
 ## Conversar durante a tarefa
@@ -99,8 +101,8 @@ A voz usa o Whisper rodando no seu PC (pacote `faster-whisper`); o áudio não s
 microfone só é aberto enquanto a tecla está apertada.
 
 ```powershell
-py -m pip install -e ".[voice]"     # na pasta do projeto, uma vez
-planador voicetest                  # grava 4 s, mostra o nível do microfone e a transcrição
+py -3.14 -m pip install -e ".[voice]"     # na pasta do projeto, uma vez
+planador voicetest                        # grava 4 s, mostra o nível do microfone e a transcrição
 ```
 
 Na primeira vez que o Planador abre com a voz instalada, o modelo (`small`, uns 500 MB) é baixado do Hugging Face;
@@ -170,7 +172,7 @@ o Bloco de Notas do Windows 11 perde ou repete letras de vez em quando.
 Para ver o que funciona no seu PC, deixe o cursor numa aba **vazia** do app e rode:
 
 ```powershell
-py -m planador typetest
+py -3.14 -m planador typetest
 ```
 
 Com `--over-selection` ele escreve um texto antes de cada linha, seleciona e digita por cima, que é
