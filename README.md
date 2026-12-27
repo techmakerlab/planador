@@ -85,7 +85,8 @@ Peça uma tarefa de um destes jeitos:
 | **Terminal** | escreva e aperte Enter |
 | **Em qualquer programa** | aperte **Ctrl+Alt+P** e escreva na caixinha |
 
-Com a voz instalada, ele baixa o modelo de transcrição (uns 500 MB) na primeira vez que abre. Para testar o microfone, rode
+Com a voz instalada, ele baixa o modelo de transcrição (uns 500 MB) na primeira vez que abre. Quando terminar, aparece
+**"voz pronta"**; antes disso, você já pode digitar tarefas. Para testar o microfone, rode
 `planador voicetest`. Seu teclado não tem Ctrl direito? Abra com `planador --live --voice-key f9`.
 
 **Para começar, tente:**
@@ -140,6 +141,34 @@ Prefere pagar por uso, com uma API key? Existe uma opção, desligada por padrã
 
 Para um teste completo no seu PC, rode `planador selftest`. Ele mexe no mouse, envia imagens da tela e usa o seu plano; com
 `--no-claude`, só mexe no mouse e no teclado. Todas as opções estão no **[guia completo](docs/guia.md)**.
+
+## Desinstalar
+
+`pip uninstall planador` tira só o Planador e deixa os outros pacotes que vieram junto. Para tirar tudo:
+
+1. **Apague os downloads do pip:** `py -3.14 -m pip cache purge`
+2. **Remova o Python 3.14**, se você o instalou só para o Planador. Quer manter o Python? Pule para o passo 3 e veja
+   [como tirar só os pacotes](docs/guia.md#desinstalar-sem-remover-o-python).
+   - Se instalou com `py install`, rode `py uninstall 3.14`. Os pacotes saem junto.
+   - Se usou o instalador baixado do site, remova em **Configurações → Aplicativos**. Os pacotes ficam para trás; depois
+     de remover o Python, apague a pasta deles:
+
+```powershell
+Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Programs\Python\Python314"
+```
+
+3. **Apague o modelo de voz**, de uns 500 MB:
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\.cache\huggingface\hub\models--Systran--faster-whisper-small"
+```
+
+4. **Apague a pasta do Planador** e o ZIP que você baixou.
+
+O `addpath` deixa uma linha no PATH, que é inofensiva. Para tirá-la, busque no Windows por "variáveis de ambiente da sua
+conta", abra **Path** e apague a linha do Python 3.14 que termina em `Scripts`.
+
+O Claude Code é um programa separado e continua instalado.
 
 ## Contribuir
 

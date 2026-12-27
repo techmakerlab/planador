@@ -17,6 +17,7 @@ Os comandos usam o Python 3.14 (`py -3.14`). Se você instalou o Planador com ou
 - [O que o safety gate faz](#o-que-o-safety-gate-faz)
 - [Privacidade](#privacidade)
 - [Usar uma API key](#usar-uma-api-key)
+- [Desinstalar sem remover o Python](#desinstalar-sem-remover-o-python)
 - [O que foi testado e o que não foi](#o-que-foi-testado-e-o-que-não-foi)
 - [O que ainda não tem](#o-que-ainda-não-tem)
 - [Desenvolvimento](#desenvolvimento)
@@ -325,6 +326,19 @@ Detalhes:
 - Se `ANTHROPIC_AUTH_TOKEN` (usada com gateways) também estiver definida, ela é repassada, e o Claude Code
   [dá preferência a ela](https://code.claude.com/docs/en/authentication).
 - Os valores do `timing.jsonl` (`--debug-dir`) são estimativas do Claude Code. O gasto real aparece no Claude Console.
+
+## Desinstalar sem remover o Python
+
+O passo a passo completo está no [README](../README.md#desinstalar). Se você usa o Python 3.14 para outras coisas, este
+comando tira o Planador e os pacotes que ele e a voz instalaram:
+
+```powershell
+py -3.14 -m pip uninstall -y planador faster-whisper sounddevice numpy pillow anyio av cffi click colorama ctranslate2 filelock flatbuffers fsspec h11 hf-xet httpcore2 httpx2 huggingface-hub idna onnxruntime packaging protobuf pycparser pyyaml tokenizers tqdm truststore typing-extensions
+```
+
+**Antes, confira se nenhum outro programa seu nesse Python usa algum deles.** `numpy`, `pillow`, `packaging` e `pyyaml`,
+por exemplo, são muito comuns. Na dúvida, tire da lista os que você reconhece. A lista pode mudar com versões novas dos
+pacotes; `py -3.14 -m pip list` mostra o que sobrou.
 
 ## O que foi testado e o que não foi
 
