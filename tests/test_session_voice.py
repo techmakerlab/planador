@@ -1,8 +1,11 @@
 """The interactive session and the push-to-talk logic, with stand-ins for the
 screen, the planner, the microphone and Whisper."""
 
+import os
+import sys
 import threading
 import time
+import types
 
 import numpy as np
 import pytest
@@ -364,6 +367,30 @@ def test_a_model_that_did_not_load_is_reported():
     vc.handle(KEY, True, 1.0)
     vc.handle(KEY, False, 2.5)
     assert texts == [] and status[-1][0] == "error" and "no model" in status[-1][1]
+
+
+def test_the_model_loads_without_the_download_librarys_warnings(monkeypatch):
+    monkeypatch.setenv("HF_HUB_DISABLE_SYMLINKS_WARNING", "")  # so that it is put back afterwards
+    monkeypatch.delenv("HF_HUB_DISABLE_SYMLINKS_WARNING")
+    monkeypatch.setenv("HF_HUB_VERBOSITY", "debug")  # the user's own choice stays
+    seen = {}
+
+    def model(*args, **kw):
+        seen.update(os.environ)
+        return object()
+
+    monkeypatch.setitem(sys.modules, "faster_whisper", types.SimpleNamespace(WhisperModel=model))
+    tr = v.Transcriber()
+    tr.load()
+    assert tr.error is None and tr.ready.is_set()
+    assert seen["HF_HUB_DISABLE_SYMLINKS_WARNING"] == "1" and seen["HF_HUB_VERBOSITY"] == "debug"
+
+
+def test_the_first_message_says_the_download_can_take_a_while():
+    vc, _, _, _, status = voice()
+    vc.start()
+    vc.stop()
+    assert status[0][0] == "loading" and "Na primeira vez ele é baixado" in status[0][1]
 
 
 def test_speech_waits_for_a_model_still_loading():

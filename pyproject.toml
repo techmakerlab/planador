@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "planador"
-version = "0.4.2"
+version = "0.4.3"
 description = "Agente de tela para Windows que usa o Claude Code da sua conta como planner"
 readme = "README.md"
 requires-python = ">=3.11"

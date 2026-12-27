@@ -15,6 +15,7 @@ and for Whisper. The real microphone and the real model are NOT tested there;
 
 from __future__ import annotations
 
+import os
 import queue
 import re
 import threading
@@ -197,6 +198,10 @@ class Transcriber:
     def load(self) -> None:
         """Load the model (the first time it is downloaded, a few hundred MB). Sets `ready` either way."""
         t0 = time.monotonic()
+        # The library that downloads the model warns about disk space and download speed,
+        # which looks like a failure here. Read when it is imported; errors still show.
+        os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+        os.environ.setdefault("HF_HUB_VERBOSITY", "error")
         try:
             from faster_whisper import WhisperModel
 
@@ -284,7 +289,11 @@ class Voice:
             return self._down_at is not None and self.clock() - self._down_at < LOST_KEY_UP_S
 
     def start(self) -> None:
-        self.on_status("loading", f"carregando o modelo de voz ({self.transcriber.model_name})")
+        self.on_status(
+            "loading",
+            f"carregando o modelo de voz ({self.transcriber.model_name}). Na primeira vez ele é baixado e pode demorar; "
+            "enquanto isso, você já pode digitar tarefas",
+        )
         threading.Thread(target=self._load, name="planador-voice-load", daemon=True).start()
         self._thread = threading.Thread(target=self._work, name="planador-voice", daemon=True)
         self._thread.start()
