@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# estado local de ferramentas
+.omc/
+
+# relatórios e capturas: podem mostrar a sua tela ou dados do seu PC
+planador-selftest.txt
+debug*/
+dbg*/

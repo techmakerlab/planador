@@ -1,0 +1,41 @@
+Planador includes and adapts work from Freefall
+(https://github.com/walidboulanouar/freefall, commit 4ddb9ab), which is under
+the MIT License:
+
+- src/planador/vendor/freefall_deny.py: the shell-text deny rules, copied from
+  src/freefall/safety/gate.py with only a header, the imports and a small
+  entry point added.
+- tests/fixtures/freefall_deny_cases.json: a sample of Freefall's own test
+  cases for those rules (clients/brain/gate/tests/fixtures/gate_cases.json).
+- src/planador/prompt.py: the planner instructions are adapted from
+  src/freefall/brain/prompt.py.
+- src/planador/killswitch.py and the change gate in src/planador/frames.py
+  follow src/freefall/safety/killswitch.py and src/freefall/capture/gate.py.
+- The command grammar (commands.py), the safety gate's design (safety.py),
+  the planner loop (loop.py), the locked-down CLI planner (planner/claude_code.py)
+  and the input tagging in the Windows backend follow Freefall's design; the
+  code is written anew.
+
+Freefall's license:
+
+MIT License
+
+Copyright (c) 2026 Freefall contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
